@@ -1,0 +1,98 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.AuditMapper">
+
+    <resultMap type="Audit" id="AuditResult">
+        <result property="id"    column="id"    />
+        <result property="contractTime"    column="contract_time"    />
+        <result property="contractCode"    column="contract_code"    />
+        <result property="contractAddress"    column="contract_address"    />
+        <result property="productName"    column="product_name"    />
+        <result property="customerName"    column="customer_name"    />
+    </resultMap>
+
+    <sql id="selectAuditVo">
+        select id, contract_time, contract_code, contract_address, product_name, customer_name, `delete` from audit
+    </sql>
+
+    <select id="selectAuditList" parameterType="Audit" resultMap="AuditResult">
+        <include refid="selectAuditVo"/>
+        <where>
+            <if test="contractTime != null "> and contract_time = #{contractTime}</if>
+            <if test="contractCode != null  and contractCode != ''"> and contract_code = #{contractCode}</if>
+            <if test="contractAddress != null  and contractAddress != ''"> and contract_address = #{contractAddress}</if>
+            <if test="productName != null  and productName != ''"> and product_name like concat('%', #{productName}, '%')</if>
+            <if test="customerName != null  and customerName != ''"> and customer_name like concat('%', #{customerName}, '%')</if>
+            and (`delete` IS NULL) OR (`delete`=0)
+        </where>
+    </select>
+
+    <select id="selectAuditById" parameterType="Long" resultMap="AuditResult">
+        <include refid="selectAuditVo"/>
+        where id = #{id} and (`delete` IS NULL) OR (`delete`=0)
+    </select>
+    <select id="nextContractId" resultType="java.lang.Long">
+        SELECT
+            IFNULL(MAX(id), 201)
+        FROM
+            audit
+    </select>
+    <select id="selectAuditByContractCode" resultMap="AuditResult">
+        SELECT
+            *
+        FROM
+            audit where contract_code=#{id} and (`delete` IS NULL) OR (`delete`=0)
+    </select>
+
+    <insert id="insertAudit" parameterType="Audit" useGeneratedKeys="true" keyProperty="id">
+        insert into audit
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="contractTime != null">contract_time,</if>
+            <if test="contractCode != null">contract_code,</if>
+            <if test="contractAddress != null">contract_address,</if>
+            <if test="productName != null">product_name,</if>
+            <if test="customerName != null">customer_name,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="contractTime != null">#{contractTime},</if>
+            <if test="contractCode != null">#{contractCode},</if>
+            <if test="contractAddress != null">#{contractAddress},</if>
+            <if test="productName != null">#{productName},</if>
+            <if test="customerName != null">#{customerName},</if>
+         </trim>
+    </insert>
+
+    <update id="updateAudit" parameterType="Audit">
+        update audit
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="contractTime != null">contract_time = #{contractTime},</if>
+            <if test="contractCode != null">contract_code = #{contractCode},</if>
+            <if test="contractAddress != null">contract_address = #{contractAddress},</if>
+            <if test="productName != null">product_name = #{productName},</if>
+            <if test="customerName != null">customer_name = #{customerName},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteAuditById" parameterType="Long">
+        delete from audit where id = #{id}
+    </delete>
+
+    <update id="updateAuditToDeletedByIds" parameterType="String">
+        update audit
+        set `delete` = 1
+        where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </update>
+
+    <delete id="deleteAuditByIds" parameterType="String">
+        delete from audit where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

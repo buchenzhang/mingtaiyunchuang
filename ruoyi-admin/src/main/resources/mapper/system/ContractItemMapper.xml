@@ -1,0 +1,175 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.ContractItemMapper">
+
+    <resultMap type="ContractItem" id="ContractItemResult">
+        <result property="id"    column="id"    />
+        <result property="contractId"    column="contract_id"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="nameModel"    column="name_model"    />
+        <result property="materialType"    column="material_type"    />
+        <result property="smtPoints"    column="smt_points"    />
+        <result property="smtUnitPrice"    column="smt_unit_price"    />
+        <result property="smtPrice"    column="smt_price"    />
+        <result property="dipPoints"    column="dip_points"    />
+        <result property="dipUnitPrice"    column="dip_unit_price"    />
+        <result property="dipPrice"    column="dip_price"    />
+        <result property="antiPaint"    column="anti_paint"    />
+        <result property="materialPrice"    column="material_price"    />
+        <result property="pcbUnit"    column="pcb_unit"    />
+        <result property="testFee"    column="test_fee"    />
+        <result property="packingFee"    column="packing_fee"    />
+        <result property="productPrice"    column="product_price"    />
+        <result property="productQuantity"    column="product_quantity"    />
+        <result property="smtStartupFee"    column="smt_startup_fee"    />
+        <result property="pcbStartupFee"    column="pcb_startup_fee"    />
+        <result property="fixtureFee"    column="fixture_fee"    />
+        <result property="stencilFee"    column="stencil_fee"    />
+        <result property="totalAmount"    column="total_amount"    />
+        <result property="remark"    column="remark"    />
+        <result property="sortOrder"    column="sort_order"    />
+    </resultMap>
+
+    <sql id="selectContractItemVo">
+        select id, contract_id, material_code, name_model, material_type, smt_points, smt_unit_price, smt_price, dip_points, dip_unit_price, dip_price, anti_paint, material_price, pcb_unit, test_fee, packing_fee, product_price, product_quantity, smt_startup_fee, pcb_startup_fee, fixture_fee, stencil_fee, total_amount, remark, sort_order from contract_item
+    </sql>
+
+    <select id="selectContractItemList" parameterType="ContractItem" resultMap="ContractItemResult">
+        <include refid="selectContractItemVo"/>
+        <where>
+            <if test="contractId != null "> and contract_id = #{contractId}</if>
+            <if test="materialCode != null  and materialCode != ''"> and material_code = #{materialCode}</if>
+            <if test="nameModel != null  and nameModel != ''"> and name_model = #{nameModel}</if>
+            <if test="materialType != null  and materialType != ''"> and material_type = #{materialType}</if>
+            <if test="smtPoints != null "> and smt_points = #{smtPoints}</if>
+            <if test="smtUnitPrice != null "> and smt_unit_price = #{smtUnitPrice}</if>
+            <if test="smtPrice != null "> and smt_price = #{smtPrice}</if>
+            <if test="dipPoints != null "> and dip_points = #{dipPoints}</if>
+            <if test="dipUnitPrice != null "> and dip_unit_price = #{dipUnitPrice}</if>
+            <if test="dipPrice != null "> and dip_price = #{dipPrice}</if>
+
+            <if test="antiPaint != null "> and anti_paint = #{antiPaint}</if>
+            <if test="materialPrice != null "> and material_price = #{materialPrice}</if>
+            <if test="pcbUnit != null "> and pcb_unit = #{pcbUnit}</if>
+            <if test="testFee != null "> and test_fee = #{testFee}</if>
+            <if test="packingFee != null "> and packing_fee = #{packingFee}</if>
+            <if test="productPrice != null "> and product_price = #{productPrice}</if>
+            <if test="productQuantity != null "> and product_quantity = #{productQuantity}</if>
+            <if test="smtStartupFee != null "> and smt_startup_fee = #{smtStartupFee}</if>
+            <if test="pcbStartupFee != null "> and pcb_startup_fee = #{pcbStartupFee}</if>
+            <if test="fixtureFee != null "> and fixture_fee = #{fixtureFee}</if>
+            <if test="stencilFee != null "> and stencil_fee = #{stencilFee}</if>
+            <if test="totalAmount != null "> and total_amount = #{totalAmount}</if>
+            <if test="sortOrder != null "> and sort_order = #{sortOrder}</if>
+        </where>
+    </select>
+
+    <select id="selectContractItemById" parameterType="Long" resultMap="ContractItemResult">
+        <include refid="selectContractItemVo"/>
+        where id = #{id}
+    </select>
+    <select id="selectContractItemByContractId" parameterType="ContractItem" resultMap="ContractItemResult">
+        select * from contract_item where contract_id = #{id}
+    </select>
+
+
+    <insert id="insertContractItem" parameterType="ContractItem" useGeneratedKeys="true" keyProperty="id">
+        insert into contract_item
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="contractId != null">contract_id,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="nameModel != null">name_model,</if>
+            <if test="materialType != null">material_type,</if>
+            <if test="smtPoints != null">smt_points,</if>
+            <if test="smtUnitPrice != null">smt_unit_price,</if>
+            <if test="smtPrice != null">smt_price,</if>
+            <if test="dipPoints != null">dip_points,</if>
+            <if test="dipUnitPrice != null">dip_unit_price,</if>
+            <if test="dipPrice != null">dip_price,</if>
+            <if test="antiPaint != null">anti_paint,</if>
+            <if test="materialPrice != null">material_price,</if>
+            <if test="pcbUnit != null">pcb_unit,</if>
+            <if test="testFee != null">test_fee,</if>
+            <if test="packingFee != null">packing_fee,</if>
+            <if test="productPrice != null">product_price,</if>
+            <if test="productQuantity != null">product_quantity,</if>
+            <if test="smtStartupFee != null">smt_startup_fee,</if>
+            <if test="pcbStartupFee != null">pcb_startup_fee,</if>
+            <if test="fixtureFee != null">fixture_fee,</if>
+            <if test="stencilFee != null">stencil_fee,</if>
+            <if test="totalAmount != null">total_amount,</if>
+            <if test="remark != null">remark,</if>
+            <if test="sortOrder != null">sort_order,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="contractId != null">#{contractId},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="nameModel != null">#{nameModel},</if>
+            <if test="materialType != null">#{materialType},</if>
+            <if test="smtPoints != null">#{smtPoints},</if>
+            <if test="smtUnitPrice != null">#{smtUnitPrice},</if>
+            <if test="smtPrice != null">#{smtPrice},</if>
+            <if test="dipPoints != null">#{dipPoints},</if>
+            <if test="dipUnitPrice != null">#{dipUnitPrice},</if>
+            <if test="dipPrice != null">#{dipPrice},</if>
+            <if test="antiPaint != null">#{antiPaint},</if>
+            <if test="materialPrice != null">#{materialPrice},</if>
+            <if test="pcbUnit != null">#{pcbUnit},</if>
+            <if test="testFee != null">#{testFee},</if>
+            <if test="packingFee != null">#{packingFee},</if>
+            <if test="productPrice != null">#{productPrice},</if>
+            <if test="productQuantity != null">#{productQuantity},</if>
+            <if test="smtStartupFee != null">#{smtStartupFee},</if>
+            <if test="pcbStartupFee != null">#{pcbStartupFee},</if>
+            <if test="fixtureFee != null">#{fixtureFee},</if>
+            <if test="stencilFee != null">#{stencilFee},</if>
+            <if test="totalAmount != null">#{totalAmount},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="sortOrder != null">#{sortOrder},</if>
+         </trim>
+    </insert>
+
+    <update id="updateContractItem" parameterType="ContractItem">
+        update contract_item
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="contractId != null">contract_id = #{contractId},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="nameModel != null">name_model = #{nameModel},</if>
+            <if test="materialType != null">material_type = #{materialType},</if>
+            <if test="smtPoints != null">smt_points = #{smtPoints},</if>
+            <if test="smtUnitPrice != null">smt_unit_price = #{smtUnitPrice},</if>
+            <if test="smtPrice != null">smt_price = #{smtPrice},</if>
+            <if test="dipPoints != null">dip_points = #{dipPoints},</if>
+            <if test="dipUnitPrice != null">dip_unit_price = #{dipUnitPrice},</if>
+            <if test="dipPrice != null">dip_price = #{dipPrice},</if>
+            <if test="antiPaint != null">anti_paint = #{antiPaint},</if>
+            <if test="materialPrice != null">material_price = #{materialPrice},</if>
+            <if test="pcbUnit != null">pcb_unit = #{pcbUnit},</if>
+            <if test="testFee != null">test_fee = #{testFee},</if>
+            <if test="packingFee != null">packing_fee = #{packingFee},</if>
+            <if test="productPrice != null">product_price = #{productPrice},</if>
+            <if test="productQuantity != null">product_quantity = #{productQuantity},</if>
+            <if test="smtStartupFee != null">smt_startup_fee = #{smtStartupFee},</if>
+            <if test="pcbStartupFee != null">pcb_startup_fee = #{pcbStartupFee},</if>
+            <if test="fixtureFee != null">fixture_fee = #{fixtureFee},</if>
+            <if test="stencilFee != null">stencil_fee = #{stencilFee},</if>
+            <if test="totalAmount != null">total_amount = #{totalAmount},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="sortOrder != null">sort_order = #{sortOrder},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteContractItemById" parameterType="Long">
+        delete from contract_item where id = #{id}
+    </delete>
+
+    <delete id="deleteContractItemByIds" parameterType="String">
+        delete from contract_item where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

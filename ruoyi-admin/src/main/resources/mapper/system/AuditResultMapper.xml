@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.AuditResultMapper">
+    
+    <resultMap type="AuditResult" id="AuditResultResult">
+        <result property="id"    column="id"    />
+        <result property="contractNo"    column="contract_no"    />
+        <result property="customerName"    column="customer_name"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="productName"    column="product_name"    />
+        <result property="auditStatus"    column="audit_status"    />
+    </resultMap>
+
+    <sql id="selectAuditResultVo">
+        select id, contract_no, customer_name, material_code, product_name, audit_status from audit_result
+    </sql>
+
+    <select id="selectAuditResultList" parameterType="AuditResult" resultMap="AuditResultResult">
+        <include refid="selectAuditResultVo"/>
+        <where>  
+            <if test="contractNo != null  and contractNo != ''"> and contract_no = #{contractNo}</if>
+            <if test="customerName != null  and customerName != ''"> and customer_name like concat('%', #{customerName}, '%')</if>
+            <if test="materialCode != null  and materialCode != ''"> and material_code = #{materialCode}</if>
+            <if test="productName != null  and productName != ''"> and product_name like concat('%', #{productName}, '%')</if>
+            <if test="auditStatus != null  and auditStatus != ''"> and audit_status = #{auditStatus}</if>
+        </where>
+    </select>
+    
+    <select id="selectAuditResultById" parameterType="Long" resultMap="AuditResultResult">
+        <include refid="selectAuditResultVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertAuditResult" parameterType="AuditResult" useGeneratedKeys="true" keyProperty="id">
+        insert into audit_result
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="contractNo != null">contract_no,</if>
+            <if test="customerName != null">customer_name,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="productName != null">product_name,</if>
+            <if test="auditStatus != null">audit_status,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="contractNo != null">#{contractNo},</if>
+            <if test="customerName != null">#{customerName},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="productName != null">#{productName},</if>
+            <if test="auditStatus != null">#{auditStatus},</if>
+         </trim>
+    </insert>
+
+    <update id="updateAuditResult" parameterType="AuditResult">
+        update audit_result
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="contractNo != null">contract_no = #{contractNo},</if>
+            <if test="customerName != null">customer_name = #{customerName},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="productName != null">product_name = #{productName},</if>
+            <if test="auditStatus != null">audit_status = #{auditStatus},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteAuditResultById" parameterType="Long">
+        delete from audit_result where id = #{id}
+    </delete>
+
+    <delete id="deleteAuditResultByIds" parameterType="String">
+        delete from audit_result where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

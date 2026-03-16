@@ -1,0 +1,119 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.CustomerMapper">
+
+    <resultMap type="Customer" id="CustomerResult">
+        <result property="id"    column="id"    />
+        <result property="code"    column="code"    />
+        <result property="name"    column="name"    />
+        <result property="address"    column="address"    />
+        <result property="remark"    column="remark"    />
+        <result property="customerRepresentative"    column="customer_representative"    />
+        <result property="customerPhone"    column="customer_phone"    />
+        <result property="customerBank"    column="customer_bank"    />
+        <result property="customerTaxId"    column="customer_tax_id"    />
+        <result property="customerAccount"    column="customer_account"    />
+    </resultMap>
+
+    <sql id="selectCustomerVo">
+        select id, code, `name`, address, remark, customer_representative, customer_phone, customer_bank, customer_tax_id, customer_account from customer
+    </sql>
+
+    <select id="selectCustomerList" parameterType="Customer" resultMap="CustomerResult">
+        <include refid="selectCustomerVo"/>
+        <where>
+            <if test="code != null  and code != ''"> and code = #{code}</if>
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="address != null  and address != ''"> and address = #{address}</if>
+            <if test="customerRepresentative != null  and customerRepresentative != ''"> and customer_representative = #{customerRepresentative}</if>
+            <if test="customerPhone != null  and customerPhone != ''"> and customer_phone = #{customerPhone}</if>
+            <if test="customerBank != null  and customerBank != ''"> and customer_bank = #{customerBank}</if>
+            <if test="customerTaxId != null  and customerTaxId != ''"> and customer_tax_id = #{customerTaxId}</if>
+            <if test="customerAccount != null  and customerAccount != ''"> and customer_account = #{customerAccount}</if>
+        </where>
+    </select>
+
+    <select id="selectCustomerById" parameterType="Long" resultMap="CustomerResult">
+        <include refid="selectCustomerVo"/>
+        where id = #{id}
+    </select>
+
+    <select id="selectCustomerByCustomerCode" resultMap="CustomerResult">
+        select * from customer
+        where code = #{customerCode}
+    </select>
+
+    <select id="selectCustomerByCustomerName" resultType="com.ruoyi.system.domain.Customer">
+        select * from customer
+        where `name` = #{customerCode}
+    </select>
+
+
+    <select id="selectMaxId" resultType="java.lang.Long">
+        SELECT
+            IFNULL(MAX(id), 201)
+        FROM
+            customer;
+    </select>
+
+    <select id="selectAllCustomer" resultMap="CustomerResult">
+        select * from customer;
+    </select>
+
+
+
+    <insert id="insertCustomer" parameterType="Customer" useGeneratedKeys="true" keyProperty="id">
+        insert into customer
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="code != null">code,</if>
+            <if test="name != null">name,</if>
+            <if test="address != null">address,</if>
+            <if test="remark != null">remark,</if>
+            <if test="customerRepresentative != null">customer_representative,</if>
+            <if test="customerPhone != null">customer_phone,</if>
+            <if test="customerBank != null">customer_bank,</if>
+            <if test="customerTaxId != null">customer_tax_id,</if>
+            <if test="customerAccount != null">customer_account,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="code != null">#{code},</if>
+            <if test="name != null">#{name},</if>
+            <if test="address != null">#{address},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="customerRepresentative != null">#{customerRepresentative},</if>
+            <if test="customerPhone != null">#{customerPhone},</if>
+            <if test="customerBank != null">#{customerBank},</if>
+            <if test="customerTaxId != null">#{customerTaxId},</if>
+            <if test="customerAccount != null">#{customerAccount},</if>
+         </trim>
+    </insert>
+
+    <update id="updateCustomer" parameterType="Customer">
+        update customer
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="code != null">code = #{code},</if>
+            <if test="name != null">name = #{name},</if>
+            <if test="address != null">address = #{address},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="customerRepresentative != null">customer_representative = #{customerRepresentative},</if>
+            <if test="customerPhone != null">customer_phone = #{customerPhone},</if>
+            <if test="customerBank != null">customer_bank = #{customerBank},</if>
+            <if test="customerTaxId != null">customer_tax_id = #{customerTaxId},</if>
+            <if test="customerAccount != null">customer_account = #{customerAccount},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteCustomerById" parameterType="Long">
+        delete from customer where id = #{id}
+    </delete>
+
+    <delete id="deleteCustomerByIds" parameterType="String">
+        delete from customer where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -20,6 +20,81 @@ create table sys_dept (
   primary key (dept_id)
 ) engine=innodb auto_increment=200 comment = '部门表';
 
+
+-- 序号 合同号 客户代码 物料代号（同合同） 产品名称 订单数量 已出货数量 未出货数量 销售账号
+CREATE TABLE `sys_contract`  (
+  `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `contract_no` varchar(255)   DEFAULT NULL COMMENT '合同号',
+  `customer_code` varchar(255)  DEFAULT NULL COMMENT '客户编码',
+  `material_code` varchar(255)    DEFAULT NULL COMMENT '物料代号',
+  `product_name` varchar(255)   DEFAULT NULL COMMENT '产品名称',
+  `total_number` varchar(255)   DEFAULT NULL COMMENT '订单数量',
+  `ship_number` varchar(255)   DEFAULT NULL COMMENT '已出货数量',
+  `notship_number` varchar(255)   DEFAULT NULL COMMENT '未出货数量',
+  `user_id` varchar(255)  DEFAULT NULL COMMENT '销售账号',
+  PRIMARY KEY (`id`)  
+) ENGINE=InnoDB AUTO_INCREMENT=200    COMMENT='出货管理';
+
+
+-- 序号 合同号 客户名称 产品名称 物料代码 审计结果
+
+CREATE TABLE `audit_result`  (
+  `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `contract_no` varchar(255)   DEFAULT NULL COMMENT '合同号',
+  `customer_name` varchar(255)  DEFAULT NULL COMMENT '客户编码',
+  `material_code` varchar(255)    DEFAULT NULL COMMENT '物料代号',
+  `product_name` varchar(255)   DEFAULT NULL COMMENT '产品名称',
+  `audit_status` varchar(255)  DEFAULT NULL COMMENT '审计结果',
+  PRIMARY KEY (`id`)  
+) ENGINE=InnoDB AUTO_INCREMENT=200    COMMENT='审计结果';
+
+
+
+-- 序号 合同号 客户代码 物料代号（同合同） 产品名称 订单数量 本次出货数量
+CREATE TABLE `ship_log`  (
+  `id` int(11) NOT NULL AUTO_INCREMENT COMMENT 'id',
+  `customer_name` varchar(255)   DEFAULT NULL COMMENT '客户名称',
+  `material_code` varchar(255)    DEFAULT NULL COMMENT '物料代号',
+  `product_name` varchar(255)   DEFAULT NULL COMMENT '产品名称',
+  `total_number` varchar(255)   DEFAULT NULL COMMENT '订单数量',
+  `ship_number` varchar(255)   DEFAULT NULL COMMENT '本次出货数量',
+  PRIMARY KEY (`id`)  
+) ENGINE=InnoDB AUTO_INCREMENT=200    COMMENT='出货记录';
+
+
+CREATE TABLE `inventory`  (
+  `id` int NOT NULL AUTO_INCREMENT COMMENT '库存记录ID',
+  `record_time` datetime NULL DEFAULT NULL COMMENT '记录时间',
+  `material_code` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '物料编码',
+  `customer_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '客户名称',
+  `product_name` varchar(100) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '产品名称',
+  `part_number` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '物料编号/零件号',
+  `specification` varchar(200) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '规格描述',
+  `package_type` varchar(50) CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL DEFAULT NULL COMMENT '封装类型',
+  `quantity` decimal(12, 3) NULL DEFAULT NULL COMMENT '库存数量',
+  `shipped_quantity` decimal(12, 3) NULL DEFAULT NULL COMMENT '已出货数量',
+  `remarks` text CHARACTER SET utf8 COLLATE utf8_unicode_ci NULL COMMENT '备注信息',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE = InnoDB AUTO_INCREMENT = 201 CHARACTER SET = utf8 COLLATE = utf8_unicode_ci COMMENT = '库存管理表' ROW_FORMAT = Dynamic;
+
+
+CREATE TABLE `sales` (
+  `id` int(11) NOT NULL AUTO_INCREMENT COMMENT '销售记录ID',
+  `order_time` datetime DEFAULT NULL COMMENT '订单时间',
+  `delivery_time` datetime DEFAULT NULL COMMENT '送货时间',
+  `contract_number` varchar(50) COLLATE utf8_unicode_ci DEFAULT NULL COMMENT '合同编号',
+  `customer_name` varchar(100) COLLATE utf8_unicode_ci DEFAULT NULL COMMENT '客户名称',
+  `product_name` varchar(100) COLLATE utf8_unicode_ci DEFAULT NULL COMMENT '产品名称',
+  `material_code` varchar(50) COLLATE utf8_unicode_ci DEFAULT NULL COMMENT '物料编号',
+  `order_quantity` decimal(10,2) DEFAULT NULL COMMENT '订单数量',
+  `delivered_quantity` decimal(10,2) DEFAULT NULL COMMENT '实际出货数量',
+  `unit_price_with_tax` decimal(12,2) DEFAULT NULL COMMENT '含税单价(元)',
+  PRIMARY KEY (`id`)
+) ENGINE=InnoDB AUTO_INCREMENT=200 DEFAULT CHARSET=utf8 COLLATE=utf8_unicode_ci COMMENT='销售记录表';
+
+
+
+
 -- ----------------------------
 -- 初始化-部门表数据
 -- ----------------------------

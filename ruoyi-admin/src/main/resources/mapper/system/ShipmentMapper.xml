@@ -1,0 +1,112 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.ShipmentMapper">
+
+    <resultMap type="Shipment" id="ShipmentResult">
+        <result property="id"    column="id"    />
+        <result property="contractNo"    column="contract_no"    />
+        <result property="customerCode"    column="customer_code"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="productName"    column="product_name"    />
+        <result property="totalNumber"    column="total_number"    />
+        <result property="shipNumber"    column="ship_number"    />
+        <result property="notshipNumber"    column="notship_number"    />
+        <result property="contractItemId"    column="contract_item_id"    />
+        <result property="remarkd"    column="remarkd"    />
+        <result property="supplyCompany"    column="supply_company"    />
+        <result property="fileStatus"    column="file_status"    />
+    </resultMap>
+
+    <sql id="selectShipmentVo">
+        select * from shipment
+    </sql>
+
+    <select id="selectShipmentList" parameterType="Shipment" resultMap="ShipmentResult">
+        <include refid="selectShipmentVo"/>
+        <where>
+            <if test="contractNo != null  and contractNo != ''"> and contract_no = #{contractNo}</if>
+            <if test="customerCode != null  and customerCode != ''"> and customer_code = #{customerCode}</if>
+            <if test="materialCode != null  and materialCode != ''"> and material_code = #{materialCode}</if>
+            <if test="productName != null  and productName != ''"> and product_name like concat('%', #{productName}, '%')</if>
+            <if test="totalNumber != null  and totalNumber != ''"> and total_number = #{totalNumber}</if>
+            <if test="shipNumber != null  and shipNumber != ''"> and ship_number = #{shipNumber}</if>
+            <if test="notshipNumber != null  and notshipNumber != ''"> and notship_number = #{notshipNumber}</if>
+            <if test="remarkd != null  and remarkd != ''"> and remarkd = #{remarkd}</if>
+            <if test="supplyCompany != null  and supplyCompany != ''"> and supply_company = #{supplyCompany}</if>
+            <if test="fileStatus != null  and fileStatus != ''"> and file_status = #{fileStatus}</if>
+        </where>
+    </select>
+
+    <select id="selectShipmentById" parameterType="Long" resultMap="ShipmentResult">
+        <include refid="selectShipmentVo"/>
+        where id = #{id}
+    </select>
+    <select id="selectShipmentContractNo" resultMap="ShipmentResult">
+        <include refid="selectShipmentVo"/>
+        where contract_no = #{contractNo}
+    </select>
+
+    <insert id="insertShipment" parameterType="Shipment" useGeneratedKeys="true" keyProperty="id">
+        insert into shipment
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="contractNo != null">contract_no,</if>
+            <if test="customerCode != null">customer_code,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="productName != null">product_name,</if>
+            <if test="totalNumber != null">total_number,</if>
+            <if test="shipNumber != null">ship_number,</if>
+            <if test="notshipNumber != null">notship_number,</if>
+            <if test="contractItemId != null">contract_item_id,</if>
+            <if test="supplyCompany != null">supply_company,</if>
+            <if test="remarkd != null">remarkd,</if>
+            <if test="fileStatus != null">file_status,</if>
+
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="contractNo != null">#{contractNo},</if>
+            <if test="customerCode != null">#{customerCode},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="productName != null">#{productName},</if>
+            <if test="totalNumber != null">#{totalNumber},</if>
+            <if test="shipNumber != null">#{shipNumber},</if>
+            <if test="notshipNumber != null">#{notshipNumber},</if>
+            <if test="contractItemId != null">#{contractItemId},</if>
+            <if test="supplyCompany != null">#{supplyCompany},</if>
+            <if test="remarkd != null">#{remarkd},</if>
+            <if test="fileStatus != null">#{fileStatus},</if>
+
+         </trim>
+    </insert>
+
+    <update id="updateShipment" parameterType="Shipment">
+        update shipment
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="contractNo != null">contract_no = #{contractNo},</if>
+            <if test="customerCode != null">customer_code = #{customerCode},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="productName != null">product_name = #{productName},</if>
+            <if test="totalNumber != null">total_number = #{totalNumber},</if>
+            <if test="shipNumber != null">ship_number = #{shipNumber},</if>
+            <if test="notshipNumber != null">notship_number = #{notshipNumber},</if>
+            <if test="contractItemId != null">contract_item_id = #{contractItemId},</if>
+            <if test="supplyCompany != null"> supply_company = #{supplyCompany},</if>
+            <if test="fileStatus != null">file_status = #{fileStatus},</if>
+            <if test="remarkd != null">remarkd = #{remarkd},</if>
+
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteShipmentById" parameterType="Long">
+        delete from shipment where id = #{id}
+    </delete>
+
+    <delete id="deleteShipmentByIds" parameterType="String">
+        delete from shipment where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

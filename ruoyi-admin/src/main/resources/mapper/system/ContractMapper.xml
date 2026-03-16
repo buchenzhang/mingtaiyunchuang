@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.ContractMapper">
+    
+    <resultMap type="Contract" id="ContractResult">
+        <result property="id"    column="id"    />
+        <result property="customerId"    column="customer_id"    />
+        <result property="contractNumber"    column="contract_number"    />
+        <result property="signDate"    column="sign_date"    />
+        <result property="demandCompany"    column="demand_company"    />
+        <result property="demandAddress"    column="demand_address"    />
+        <result property="demandRepresentative"    column="demand_representative"    />
+        <result property="demandPhone"    column="demand_phone"    />
+        <result property="demandBank"    column="demand_bank"    />
+        <result property="demandAccount"    column="demand_account"    />
+        <result property="demandTax"    column="demand_tax"    />
+        <result property="supplyCompany"    column="supply_company"    />
+        <result property="supplyAddress"    column="supply_address"    />
+        <result property="supplyRepresentative"    column="supply_representative"    />
+        <result property="supplyPhone"    column="supply_phone"    />
+        <result property="supplyBank"    column="supply_bank"    />
+        <result property="supplyAccount"    column="supply_account"    />
+        <result property="supplyTax"    column="supply_tax"    />
+        <result property="totalAmount"    column="total_amount"    />
+        <result property="totalAmountCh"    column="total_amount_ch"    />
+        <result property="remark"    column="remark"    />
+    </resultMap>
+
+    <sql id="selectContractVo">
+        select id, customer_id, contract_number, sign_date, demand_company, demand_address, demand_representative, demand_phone, demand_bank, demand_account, demand_tax, supply_company, supply_address, supply_representative, supply_phone, supply_bank, supply_account, supply_tax, total_amount, total_amount_ch, remark from contract
+    </sql>
+
+    <select id="selectContractList" parameterType="Contract" resultMap="ContractResult">
+        <include refid="selectContractVo"/>
+        <where>  
+            <if test="customerId != null  and customerId != ''"> and customer_id = #{customerId}</if>
+            <if test="contractNumber != null  and contractNumber != ''"> and contract_number = #{contractNumber}</if>
+            <if test="signDate != null "> and sign_date = #{signDate}</if>
+            <if test="demandCompany != null  and demandCompany != ''"> and demand_company = #{demandCompany}</if>
+            <if test="demandAddress != null  and demandAddress != ''"> and demand_address = #{demandAddress}</if>
+            <if test="demandRepresentative != null  and demandRepresentative != ''"> and demand_representative = #{demandRepresentative}</if>
+            <if test="demandPhone != null  and demandPhone != ''"> and demand_phone = #{demandPhone}</if>
+            <if test="demandBank != null  and demandBank != ''"> and demand_bank = #{demandBank}</if>
+            <if test="demandAccount != null  and demandAccount != ''"> and demand_account = #{demandAccount}</if>
+            <if test="demandTax != null  and demandTax != ''"> and demand_tax = #{demandTax}</if>
+            <if test="supplyCompany != null  and supplyCompany != ''"> and supply_company = #{supplyCompany}</if>
+            <if test="supplyAddress != null  and supplyAddress != ''"> and supply_address = #{supplyAddress}</if>
+            <if test="supplyRepresentative != null  and supplyRepresentative != ''"> and supply_representative = #{supplyRepresentative}</if>
+            <if test="supplyPhone != null  and supplyPhone != ''"> and supply_phone = #{supplyPhone}</if>
+            <if test="supplyBank != null  and supplyBank != ''"> and supply_bank = #{supplyBank}</if>
+            <if test="supplyAccount != null  and supplyAccount != ''"> and supply_account = #{supplyAccount}</if>
+            <if test="supplyTax != null  and supplyTax != ''"> and supply_tax = #{supplyTax}</if>
+            <if test="totalAmount != null "> and total_amount = #{totalAmount}</if>
+            <if test="totalAmountCh != null  and totalAmountCh != ''"> and total_amount_ch = #{totalAmountCh}</if>
+        </where>
+    </select>
+    
+    <select id="selectContractById" parameterType="Long" resultMap="ContractResult">
+        <include refid="selectContractVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertContract" parameterType="Contract" useGeneratedKeys="true" keyProperty="id">
+        insert into contract
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="customerId != null">customer_id,</if>
+            <if test="contractNumber != null and contractNumber != ''">contract_number,</if>
+            <if test="signDate != null">sign_date,</if>
+            <if test="demandCompany != null and demandCompany != ''">demand_company,</if>
+            <if test="demandAddress != null">demand_address,</if>
+            <if test="demandRepresentative != null">demand_representative,</if>
+            <if test="demandPhone != null">demand_phone,</if>
+            <if test="demandBank != null">demand_bank,</if>
+            <if test="demandAccount != null">demand_account,</if>
+            <if test="demandTax != null">demand_tax,</if>
+            <if test="supplyCompany != null and supplyCompany != ''">supply_company,</if>
+            <if test="supplyAddress != null and supplyAddress != ''">supply_address,</if>
+            <if test="supplyRepresentative != null">supply_representative,</if>
+            <if test="supplyPhone != null">supply_phone,</if>
+            <if test="supplyBank != null and supplyBank != ''">supply_bank,</if>
+            <if test="supplyAccount != null and supplyAccount != ''">supply_account,</if>
+            <if test="supplyTax != null and supplyTax != ''">supply_tax,</if>
+            <if test="totalAmount != null">total_amount,</if>
+            <if test="totalAmountCh != null">total_amount_ch,</if>
+            <if test="remark != null">remark,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="customerId != null">#{customerId},</if>
+            <if test="contractNumber != null and contractNumber != ''">#{contractNumber},</if>
+            <if test="signDate != null">#{signDate},</if>
+            <if test="demandCompany != null and demandCompany != ''">#{demandCompany},</if>
+            <if test="demandAddress != null">#{demandAddress},</if>
+            <if test="demandRepresentative != null">#{demandRepresentative},</if>
+            <if test="demandPhone != null">#{demandPhone},</if>
+            <if test="demandBank != null">#{demandBank},</if>
+            <if test="demandAccount != null">#{demandAccount},</if>
+            <if test="demandTax != null">#{demandTax},</if>
+            <if test="supplyCompany != null and supplyCompany != ''">#{supplyCompany},</if>
+            <if test="supplyAddress != null and supplyAddress != ''">#{supplyAddress},</if>
+            <if test="supplyRepresentative != null">#{supplyRepresentative},</if>
+            <if test="supplyPhone != null">#{supplyPhone},</if>
+            <if test="supplyBank != null and supplyBank != ''">#{supplyBank},</if>
+            <if test="supplyAccount != null and supplyAccount != ''">#{supplyAccount},</if>
+            <if test="supplyTax != null and supplyTax != ''">#{supplyTax},</if>
+            <if test="totalAmount != null">#{totalAmount},</if>
+            <if test="totalAmountCh != null">#{totalAmountCh},</if>
+            <if test="remark != null">#{remark},</if>
+         </trim>
+    </insert>
+
+    <update id="updateContract" parameterType="Contract">
+        update contract
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="customerId != null">customer_id = #{customerId},</if>
+            <if test="contractNumber != null and contractNumber != ''">contract_number = #{contractNumber},</if>
+            <if test="signDate != null">sign_date = #{signDate},</if>
+            <if test="demandCompany != null and demandCompany != ''">demand_company = #{demandCompany},</if>
+            <if test="demandAddress != null">demand_address = #{demandAddress},</if>
+            <if test="demandRepresentative != null">demand_representative = #{demandRepresentative},</if>
+            <if test="demandPhone != null">demand_phone = #{demandPhone},</if>
+            <if test="demandBank != null">demand_bank = #{demandBank},</if>
+            <if test="demandAccount != null">demand_account = #{demandAccount},</if>
+            <if test="demandTax != null">demand_tax = #{demandTax},</if>
+            <if test="supplyCompany != null and supplyCompany != ''">supply_company = #{supplyCompany},</if>
+            <if test="supplyAddress != null and supplyAddress != ''">supply_address = #{supplyAddress},</if>
+            <if test="supplyRepresentative != null">supply_representative = #{supplyRepresentative},</if>
+            <if test="supplyPhone != null">supply_phone = #{supplyPhone},</if>
+            <if test="supplyBank != null and supplyBank != ''">supply_bank = #{supplyBank},</if>
+            <if test="supplyAccount != null and supplyAccount != ''">supply_account = #{supplyAccount},</if>
+            <if test="supplyTax != null and supplyTax != ''">supply_tax = #{supplyTax},</if>
+            <if test="totalAmount != null">total_amount = #{totalAmount},</if>
+            <if test="totalAmountCh != null">total_amount_ch = #{totalAmountCh},</if>
+            <if test="remark != null">remark = #{remark},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteContractById" parameterType="Long">
+        delete from contract where id = #{id}
+    </delete>
+
+    <delete id="deleteContractByIds" parameterType="String">
+        delete from contract where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

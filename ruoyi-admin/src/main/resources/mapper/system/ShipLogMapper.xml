@@ -1,0 +1,153 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.ShipLogMapper">
+
+    <resultMap type="ShipLog" id="ShipLogResult">
+        <result property="id"    column="id"    />
+        <result property="customerName"    column="customer_name"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="productName"    column="product_name"    />
+        <result property="totalNumber"    column="total_number"    />
+        <result property="shipNumber"    column="ship_number"    />
+        <result property="contractNo"    column="contract_no"    />
+
+        <result property="antiPaint"    column="anti_paint"    />
+        <result property="materialPrice"    column="material_price"    />
+        <result property="testFee"    column="test_fee"    />
+        <result property="packingFee"    column="packing_fee"    />
+        <result property="productPrice"    column="product_price"    />
+        <result property="smtStartupFee"    column="smt_startup_fee"    />
+        <result property="pcbStartupFee"    column="pcb_startup_fee"    />
+        <result property="fixtureFee"    column="fixture_fee"    />
+        <result property="stencilFee"    column="stencil_fee"    />
+        <result property="remarkd"    column="remarkd"    />
+        <result property="flowCode"    column="flow_code"    />
+        <result property="flowTime"    column="flow_time"    />
+        <result property="shipmentId"    column="shipmentId"    />
+
+    </resultMap>
+
+    <sql id="selectShipLogVo">
+        select *  from ship_log
+    </sql>
+
+    <select id="selectShipLogList" parameterType="ShipLog" resultMap="ShipLogResult">
+        <include refid="selectShipLogVo"/>
+        <where>
+            <if test="contractNo != null  and contractNo != ''"> and contract_No = #{contractNo}</if>
+            <if test="customerName != null  and customerName != ''"> and customer_name like concat('%', #{customerName}, '%')</if>
+            <if test="materialCode != null  and materialCode != ''"> and material_code = #{materialCode}</if>
+            <if test="productName != null  and productName != ''"> and product_name like concat('%', #{productName}, '%')</if>
+            <if test="totalNumber != null  and totalNumber != ''"> and total_number = #{totalNumber}</if>
+            <if test="shipNumber != null  and shipNumber != ''"> and ship_number = #{shipNumber}</if>
+
+            <if test="antiPaint != null "> and anti_paint = #{antiPaint}</if>
+            <if test="materialPrice != null "> and material_price = #{materialPrice}</if>
+
+            <if test="testFee != null "> and test_fee = #{testFee}</if>
+            <if test="packingFee != null "> and packing_fee = #{packingFee}</if>
+            <if test="productPrice != null "> and product_price = #{productPrice}</if>
+            <if test="smtStartupFee != null "> and smt_startup_fee = #{smtStartupFee}</if>
+            <if test="pcbStartupFee != null "> and pcb_startup_fee = #{pcbStartupFee}</if>
+            <if test="fixtureFee != null "> and fixture_fee = #{fixtureFee}</if>
+            <if test="stencilFee != null "> and stencil_fee = #{stencilFee}</if>
+            <if test="remarkd != null "> and remarkd = #{remarkd}</if>
+            <if test="flowCode != null "> and flow_code = #{flowCode}</if>
+            <if test="flowTime != null "> and flow_time = #{flowTime}</if>
+            <if test="shipmentId != null  and shipmentId != ''"> and shipmentId = #{shipmentId}</if>
+        </where>
+    </select>
+
+    <select id="selectShipLogById" parameterType="Long" resultMap="ShipLogResult">
+        <include refid="selectShipLogVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertShipLog" parameterType="ShipLog" useGeneratedKeys="true" keyProperty="id">
+        insert into ship_log
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="contractNo != null">contract_no,</if>
+            <if test="customerName != null">customer_name,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="productName != null">product_name,</if>
+            <if test="totalNumber != null">total_number,</if>
+            <if test="shipNumber != null">ship_number,</if>
+
+            <if test="antiPaint != null">anti_paint,</if>
+            <if test="materialPrice != null">material_price,</if>
+            <if test="testFee != null">test_fee,</if>
+            <if test="packingFee != null">packing_fee,</if>
+            <if test="productPrice != null">product_price,</if>
+            <if test="smtStartupFee != null">smt_startup_fee,</if>
+            <if test="pcbStartupFee != null">pcb_startup_fee,</if>
+            <if test="fixtureFee != null">fixture_fee,</if>
+            <if test="stencilFee != null">stencil_fee,</if>
+            <if test="remarkd != null">remarkd,</if>
+            <if test="flowCode != null">flow_code,</if>
+            <if test="flowTime != null">flow_time,</if>
+            <if test="shipmentId != null">shipmentId,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="contractNo != null">#{contractNo},</if>
+            <if test="customerName != null">#{customerName},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="productName != null">#{productName},</if>
+            <if test="totalNumber != null">#{totalNumber},</if>
+            <if test="shipNumber != null">#{shipNumber},</if>
+
+            <if test="antiPaint != null">#{antiPaint},</if>
+            <if test="materialPrice != null">#{materialPrice},</if>
+            <if test="testFee != null">#{testFee},</if>
+            <if test="packingFee != null">#{packingFee},</if>
+            <if test="productPrice != null">#{productPrice},</if>
+            <if test="smtStartupFee != null">#{smtStartupFee},</if>
+            <if test="pcbStartupFee != null">#{pcbStartupFee},</if>
+            <if test="fixtureFee != null">#{fixtureFee},</if>
+            <if test="stencilFee != null">#{stencilFee},</if>
+            <if test="remarkd != null">#{remarkd},</if>
+            <if test="flowCode != null">#{flowCode},</if>
+            <if test="flowTime != null">#{flowTime},</if>
+            <if test="shipmentId != null">#{shipmentId},</if>
+         </trim>
+    </insert>
+
+    <update id="updateShipLog" parameterType="ShipLog">
+        update ship_log
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="contractNo != null">contract_no = #{contractNo},</if>
+            <if test="customerName != null">customer_name = #{customerName},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="productName != null">product_name = #{productName},</if>
+            <if test="totalNumber != null">total_number = #{totalNumber},</if>
+            <if test="shipNumber != null">ship_number = #{shipNumber},</if>
+
+            <if test="antiPaint != null">anti_paint = #{antiPaint},</if>
+            <if test="materialPrice != null">material_price = #{materialPrice},</if>
+            <if test="testFee != null">test_fee = #{testFee},</if>
+            <if test="packingFee != null">packing_fee = #{packingFee},</if>
+            <if test="productPrice != null">product_price = #{productPrice},</if>
+            <if test="smtStartupFee != null">smt_startup_fee = #{smtStartupFee},</if>
+            <if test="pcbStartupFee != null">pcb_startup_fee = #{pcbStartupFee},</if>
+            <if test="fixtureFee != null">fixture_fee = #{fixtureFee},</if>
+            <if test="stencilFee != null">stencil_fee = #{stencilFee},</if>
+            <if test="remarkd != null">remarkd = #{remarkd},</if>
+            <if test="flowCode != null">flow_code = #{flowCode},</if>
+            <if test="flowTime != null">flow_time = #{flowTime},</if>
+            <if test="shipmentId != null">shipmentId = #{shipmentId},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteShipLogById" parameterType="Long">
+        delete from ship_log where id = #{id}
+    </delete>
+
+    <delete id="deleteShipLogByIds" parameterType="String">
+        delete from ship_log where id in
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

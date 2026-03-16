@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.ShipmentStatusMapper">
+    
+    <resultMap type="ShipmentStatus" id="ShipmentStatusResult">
+        <result property="id"    column="id"    />
+        <result property="shipmentId"    column="shipmentId"    />
+        <result property="customerCode"    column="customer_code"    />
+        <result property="productName"    column="product_name"    />
+        <result property="totalNumber"    column="total_number"    />
+        <result property="materialStatus"    column="material_status"    />
+        <result property="smt"    column="smt"    />
+        <result property="dip"    column="dip"    />
+        <result property="last"    column="last"    />
+        <result property="fileStatus"    column="file_status"    />
+    </resultMap>
+
+    <sql id="selectShipmentStatusVo">
+        select id, shipmentId, customer_code, product_name, total_number, material_status, smt, dip, last, file_status from shipment_status
+    </sql>
+
+    <select id="selectShipmentStatusList" parameterType="ShipmentStatus" resultMap="ShipmentStatusResult">
+        <include refid="selectShipmentStatusVo"/>
+        <where>  
+            <if test="shipmentId != null "> and shipmentId = #{shipmentId}</if>
+            <if test="customerCode != null  and customerCode != ''"> and customer_code = #{customerCode}</if>
+            <if test="productName != null  and productName != ''"> and product_name like concat('%', #{productName}, '%')</if>
+            <if test="totalNumber != null  and totalNumber != ''"> and total_number = #{totalNumber}</if>
+            <if test="materialStatus != null  and materialStatus != ''"> and material_status = #{materialStatus}</if>
+            <if test="smt != null  and smt != ''"> and smt = #{smt}</if>
+            <if test="dip != null  and dip != ''"> and dip = #{dip}</if>
+            <if test="last != null  and last != ''"> and last = #{last}</if>
+            <if test="fileStatus != null  and fileStatus != ''"> and file_status = #{fileStatus}</if>
+        </where>
+    </select>
+    
+    <select id="selectShipmentStatusById" parameterType="Long" resultMap="ShipmentStatusResult">
+        <include refid="selectShipmentStatusVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertShipmentStatus" parameterType="ShipmentStatus" useGeneratedKeys="true" keyProperty="id">
+        insert into shipment_status
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="shipmentId != null">shipmentId,</if>
+            <if test="customerCode != null">customer_code,</if>
+            <if test="productName != null">product_name,</if>
+            <if test="totalNumber != null">total_number,</if>
+            <if test="materialStatus != null">material_status,</if>
+            <if test="smt != null">smt,</if>
+            <if test="dip != null">dip,</if>
+            <if test="last != null">last,</if>
+            <if test="fileStatus != null">file_status,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="shipmentId != null">#{shipmentId},</if>
+            <if test="customerCode != null">#{customerCode},</if>
+            <if test="productName != null">#{productName},</if>
+            <if test="totalNumber != null">#{totalNumber},</if>
+            <if test="materialStatus != null">#{materialStatus},</if>
+            <if test="smt != null">#{smt},</if>
+            <if test="dip != null">#{dip},</if>
+            <if test="last != null">#{last},</if>
+            <if test="fileStatus != null">#{fileStatus},</if>
+         </trim>
+    </insert>
+
+    <update id="updateShipmentStatus" parameterType="ShipmentStatus">
+        update shipment_status
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="shipmentId != null">shipmentId = #{shipmentId},</if>
+            <if test="customerCode != null">customer_code = #{customerCode},</if>
+            <if test="productName != null">product_name = #{productName},</if>
+            <if test="totalNumber != null">total_number = #{totalNumber},</if>
+            <if test="materialStatus != null">material_status = #{materialStatus},</if>
+            <if test="smt != null">smt = #{smt},</if>
+            <if test="dip != null">dip = #{dip},</if>
+            <if test="last != null">last = #{last},</if>
+            <if test="fileStatus != null">file_status = #{fileStatus},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteShipmentStatusById" parameterType="Long">
+        delete from shipment_status where id = #{id}
+    </delete>
+
+    <delete id="deleteShipmentStatusByIds" parameterType="String">
+        delete from shipment_status where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

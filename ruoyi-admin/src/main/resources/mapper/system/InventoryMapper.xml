@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.InventoryMapper">
+    
+    <resultMap type="Inventory" id="InventoryResult">
+        <result property="id"    column="id"    />
+        <result property="name"    column="name"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="specification"    column="specification"    />
+        <result property="packages"    column="packages"    />
+        <result property="number"    column="number"    />
+        <result property="remarks"    column="remarks"    />
+    </resultMap>
+
+    <sql id="selectInventoryVo">
+        select id, name, material_code, specification, packages, number, remarks from inventory
+    </sql>
+
+    <select id="selectInventoryList" parameterType="Inventory" resultMap="InventoryResult">
+        <include refid="selectInventoryVo"/>
+        <where>  
+            <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="materialCode != null  and materialCode != ''"> and material_code = #{materialCode}</if>
+            <if test="specification != null  and specification != ''"> and specification = #{specification}</if>
+            <if test="packages != null  and packages != ''"> and packages = #{packages}</if>
+            <if test="number != null  and number != ''"> and number = #{number}</if>
+            <if test="remarks != null  and remarks != ''"> and remarks = #{remarks}</if>
+        </where>
+    </select>
+    
+    <select id="selectInventoryById" parameterType="Long" resultMap="InventoryResult">
+        <include refid="selectInventoryVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertInventory" parameterType="Inventory" useGeneratedKeys="true" keyProperty="id">
+        insert into inventory
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="name != null">name,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="specification != null">specification,</if>
+            <if test="packages != null">packages,</if>
+            <if test="number != null">number,</if>
+            <if test="remarks != null">remarks,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="name != null">#{name},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="specification != null">#{specification},</if>
+            <if test="packages != null">#{packages},</if>
+            <if test="number != null">#{number},</if>
+            <if test="remarks != null">#{remarks},</if>
+         </trim>
+    </insert>
+
+    <update id="updateInventory" parameterType="Inventory">
+        update inventory
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="name != null">name = #{name},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="specification != null">specification = #{specification},</if>
+            <if test="packages != null">packages = #{packages},</if>
+            <if test="number != null">number = #{number},</if>
+            <if test="remarks != null">remarks = #{remarks},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteInventoryById" parameterType="Long">
+        delete from inventory where id = #{id}
+    </delete>
+
+    <delete id="deleteInventoryByIds" parameterType="String">
+        delete from inventory where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

@@ -1,0 +1,96 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.SalesMapper">
+    
+    <resultMap type="Sales" id="SalesResult">
+        <result property="id"    column="id"    />
+        <result property="orderTime"    column="order_time"    />
+        <result property="deliveryTime"    column="delivery_time"    />
+        <result property="contractNumber"    column="contract_number"    />
+        <result property="customerName"    column="customer_name"    />
+        <result property="productName"    column="product_name"    />
+        <result property="materialCode"    column="material_code"    />
+        <result property="orderQuantity"    column="order_quantity"    />
+        <result property="deliveredQuantity"    column="delivered_quantity"    />
+        <result property="unitPriceWithTax"    column="unit_price_with_tax"    />
+    </resultMap>
+
+    <sql id="selectSalesVo">
+        select id, order_time, delivery_time, contract_number, customer_name, product_name, material_code, order_quantity, delivered_quantity, unit_price_with_tax from sales
+    </sql>
+
+    <select id="selectSalesList" parameterType="Sales" resultMap="SalesResult">
+        <include refid="selectSalesVo"/>
+        <where>  
+            <if test="orderTime != null "> and order_time = #{orderTime}</if>
+            <if test="deliveryTime != null "> and delivery_time = #{deliveryTime}</if>
+            <if test="contractNumber != null  and contractNumber != ''"> and contract_number = #{contractNumber}</if>
+            <if test="customerName != null  and customerName != ''"> and customer_name like concat('%', #{customerName}, '%')</if>
+            <if test="productName != null  and productName != ''"> and product_name like concat('%', #{productName}, '%')</if>
+            <if test="materialCode != null  and materialCode != ''"> and material_code = #{materialCode}</if>
+            <if test="orderQuantity != null "> and order_quantity = #{orderQuantity}</if>
+            <if test="deliveredQuantity != null "> and delivered_quantity = #{deliveredQuantity}</if>
+            <if test="unitPriceWithTax != null "> and unit_price_with_tax = #{unitPriceWithTax}</if>
+        </where>
+    </select>
+    
+    <select id="selectSalesById" parameterType="Long" resultMap="SalesResult">
+        <include refid="selectSalesVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertSales" parameterType="Sales" useGeneratedKeys="true" keyProperty="id">
+        insert into sales
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="orderTime != null">order_time,</if>
+            <if test="deliveryTime != null">delivery_time,</if>
+            <if test="contractNumber != null">contract_number,</if>
+            <if test="customerName != null">customer_name,</if>
+            <if test="productName != null">product_name,</if>
+            <if test="materialCode != null">material_code,</if>
+            <if test="orderQuantity != null">order_quantity,</if>
+            <if test="deliveredQuantity != null">delivered_quantity,</if>
+            <if test="unitPriceWithTax != null">unit_price_with_tax,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="orderTime != null">#{orderTime},</if>
+            <if test="deliveryTime != null">#{deliveryTime},</if>
+            <if test="contractNumber != null">#{contractNumber},</if>
+            <if test="customerName != null">#{customerName},</if>
+            <if test="productName != null">#{productName},</if>
+            <if test="materialCode != null">#{materialCode},</if>
+            <if test="orderQuantity != null">#{orderQuantity},</if>
+            <if test="deliveredQuantity != null">#{deliveredQuantity},</if>
+            <if test="unitPriceWithTax != null">#{unitPriceWithTax},</if>
+         </trim>
+    </insert>
+
+    <update id="updateSales" parameterType="Sales">
+        update sales
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="orderTime != null">order_time = #{orderTime},</if>
+            <if test="deliveryTime != null">delivery_time = #{deliveryTime},</if>
+            <if test="contractNumber != null">contract_number = #{contractNumber},</if>
+            <if test="customerName != null">customer_name = #{customerName},</if>
+            <if test="productName != null">product_name = #{productName},</if>
+            <if test="materialCode != null">material_code = #{materialCode},</if>
+            <if test="orderQuantity != null">order_quantity = #{orderQuantity},</if>
+            <if test="deliveredQuantity != null">delivered_quantity = #{deliveredQuantity},</if>
+            <if test="unitPriceWithTax != null">unit_price_with_tax = #{unitPriceWithTax},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteSalesById" parameterType="Long">
+        delete from sales where id = #{id}
+    </delete>
+
+    <delete id="deleteSalesByIds" parameterType="String">
+        delete from sales where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>
