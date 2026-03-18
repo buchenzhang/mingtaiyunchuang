@@ -141,7 +141,7 @@ public class ShipmentServiceImpl implements IShipmentService
         shipLog.setProductName(shipment.getProductName());
         shipLog.setContractNo(shipment.getContractNo());
         // 单据信息
-        shipLog.setFlowCode("MTYCCH"+getCurrentTimestamp());
+        shipLog.setFlowCode("MTICH"+getCurrentTimestamp());
         shipLog.setFlowTime(getCurrentFormattedDate());
         // 费用信息
         System.out.println(shipment.getContractItemId());
