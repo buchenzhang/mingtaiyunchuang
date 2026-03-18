@@ -60,7 +60,7 @@ public class ShipLogController extends BaseController
     /**
      * 导出出货记录列表
      */
-    @PreAuthorize("@ss.hasPermi('system:log:export')")
+//    @PreAuthorize("@ss.hasPermi('system:log:export')")
     @Log(title = "出货记录", businessType = BusinessType.EXPORT)
     @PostMapping("/export")
     public void export(HttpServletResponse response, ShipLog shipLog)
