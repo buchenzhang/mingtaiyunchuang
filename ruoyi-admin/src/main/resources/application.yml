@@ -29,7 +29,8 @@ server:
       # tomcat最大线程数，默认为200
       max: 800
       # Tomcat启动初始化的线程数，默认值10
-      min-spare: 100
+      min-spare: 10
+    connection-timeout: 600s
 
 # 日志配置
 logging:
@@ -129,5 +130,5 @@ xss:
   urlPatterns: /system/*,/monitor/*,/tool/*
 file:
 #  todo mz 打包修改
-  upload-dir: E:\project\ruoyi\RuoYi-Vue\PDF
-#  upload-dir: /www/wwwroot/mingtaiyunchuang/pdf
+#  upload-dir: E:\project\ruoyi\RuoYi-Vue\PDF
+  upload-dir: /www/wwwroot/mingtaiyunchuang/pdf
