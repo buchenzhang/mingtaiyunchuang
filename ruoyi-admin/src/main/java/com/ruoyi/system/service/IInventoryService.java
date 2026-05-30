@@ -58,4 +58,13 @@ public interface IInventoryService
      * @return 结果
      */
     public int deleteInventoryById(Long id);
+
+    /**
+     * 根据物料料号和物料编码查询库存
+     * 
+     * @param materialPartNumber 物料料号
+     * @param materialCode 物料编码
+     * @return 库存管理
+     */
+    public Inventory selectInventoryByMaterialPartNumberAndCode(String materialPartNumber, String materialCode);
 }

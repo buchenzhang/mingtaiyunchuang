@@ -3,6 +3,8 @@ package com.ruoyi.system.service.impl;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.util.StringUtils;
+import com.ruoyi.common.exception.ServiceException;
 import com.ruoyi.system.mapper.InventoryMapper;
 import com.ruoyi.system.domain.Inventory;
 import com.ruoyi.system.service.IInventoryService;
@@ -52,6 +54,20 @@ public class InventoryServiceImpl implements IInventoryService
     @Override
     public int insertInventory(Inventory inventory)
     {
+        // 验证物料编码不能为空
+        if (!StringUtils.hasText(inventory.getMaterialCode())) {
+            throw new ServiceException("物料编码不能为空");
+        }
+        
+        // 验证物料料号+物料编码的唯一性
+        Inventory existInventory = inventoryMapper.selectInventoryByMaterialPartNumberAndCode(
+            inventory.getMaterialPartNumber(), 
+            inventory.getMaterialCode()
+        );
+        if (existInventory != null) {
+            throw new ServiceException("物料料号【" + inventory.getMaterialPartNumber() + "】与物料编码【" + inventory.getMaterialCode() + "】的组合已存在");
+        }
+        
         return inventoryMapper.insertInventory(inventory);
     }
 
@@ -64,6 +80,20 @@ public class InventoryServiceImpl implements IInventoryService
     @Override
     public int updateInventory(Inventory inventory)
     {
+        // 验证物料编码不能为空
+        if (!StringUtils.hasText(inventory.getMaterialCode())) {
+            throw new ServiceException("物料编码不能为空");
+        }
+        
+        // 验证物料料号+物料编码的唯一性（排除当前记录）
+        Inventory existInventory = inventoryMapper.selectInventoryByMaterialPartNumberAndCode(
+            inventory.getMaterialPartNumber(), 
+            inventory.getMaterialCode()
+        );
+        if (existInventory != null && !existInventory.getId().equals(inventory.getId())) {
+            throw new ServiceException("物料料号【" + inventory.getMaterialPartNumber() + "】与物料编码【" + inventory.getMaterialCode() + "】的组合已存在");
+        }
+        
         return inventoryMapper.updateInventory(inventory);
     }
 
@@ -89,5 +119,18 @@ public class InventoryServiceImpl implements IInventoryService
     public int deleteInventoryById(Long id)
     {
         return inventoryMapper.deleteInventoryById(id);
+    }
+
+    /**
+     * 根据物料料号和物料编码查询库存
+     * 
+     * @param materialPartNumber 物料料号
+     * @param materialCode 物料编码
+     * @return 库存管理
+     */
+    @Override
+    public Inventory selectInventoryByMaterialPartNumberAndCode(String materialPartNumber, String materialCode)
+    {
+        return inventoryMapper.selectInventoryByMaterialPartNumberAndCode(materialPartNumber, materialCode);
     }
 }

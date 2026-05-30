@@ -1,6 +1,7 @@
 package com.ruoyi.system.mapper;
 
 import java.util.List;
+import org.apache.ibatis.annotations.Param;
 import com.ruoyi.system.domain.Inventory;
 
 /**
@@ -58,4 +59,13 @@ public interface InventoryMapper
      * @return 结果
      */
     public int deleteInventoryByIds(Long[] ids);
+
+    /**
+     * 根据物料料号和物料编码查询库存
+     * 
+     * @param materialPartNumber 物料料号
+     * @param materialCode 物料编码
+     * @return 库存管理
+     */
+    public Inventory selectInventoryByMaterialPartNumberAndCode(@Param("materialPartNumber") String materialPartNumber, @Param("materialCode") String materialCode);
 }

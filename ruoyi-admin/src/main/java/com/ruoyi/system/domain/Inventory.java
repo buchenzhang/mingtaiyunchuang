@@ -26,6 +26,10 @@ public class Inventory extends BaseEntity
     @Excel(name = "物料编码")
     private String materialCode;
 
+    /** 物料料号 */
+    @Excel(name = "物料料号")
+    private String materialPartNumber;
+
     /** 规格 */
     @Excel(name = "规格")
     private String specification;
@@ -36,7 +40,7 @@ public class Inventory extends BaseEntity
 
     /** 数量 */
     @Excel(name = "数量")
-    private String number;
+    private Long number;
 
     /** 备注 */
     @Excel(name = "备注")
@@ -72,6 +76,16 @@ public class Inventory extends BaseEntity
         return materialCode;
     }
 
+    public void setMaterialPartNumber(String materialPartNumber) 
+    {
+        this.materialPartNumber = materialPartNumber;
+    }
+
+    public String getMaterialPartNumber() 
+    {
+        return materialPartNumber;
+    }
+
     public void setSpecification(String specification) 
     {
         this.specification = specification;
@@ -92,12 +106,12 @@ public class Inventory extends BaseEntity
         return packages;
     }
 
-    public void setNumber(String number) 
+    public void setNumber(Long number) 
     {
         this.number = number;
     }
 
-    public String getNumber() 
+    public Long getNumber() 
     {
         return number;
     }
@@ -118,6 +132,7 @@ public class Inventory extends BaseEntity
             .append("id", getId())
             .append("name", getName())
             .append("materialCode", getMaterialCode())
+            .append("materialPartNumber", getMaterialPartNumber())
             .append("specification", getSpecification())
             .append("packages", getPackages())
             .append("number", getNumber())
