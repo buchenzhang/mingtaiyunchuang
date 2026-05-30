@@ -67,4 +67,14 @@ public interface IInventoryService
      * @return 库存管理
      */
     public Inventory selectInventoryByMaterialPartNumberAndCode(String materialPartNumber, String materialCode);
+
+    /**
+     * 库存调整
+     * 
+     * @param inventoryId 库存ID
+     * @param quantity 调整数量（正数表示增加，负数表示减少）
+     * @param remark 备注
+     * @return 结果
+     */
+    public int adjustInventory(Long inventoryId, Long quantity, String remark);
 }

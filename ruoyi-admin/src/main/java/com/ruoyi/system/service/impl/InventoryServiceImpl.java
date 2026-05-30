@@ -1,13 +1,18 @@
 package com.ruoyi.system.service.impl;
 
+import java.util.Date;
 import java.util.List;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
+import org.springframework.transaction.annotation.Transactional;
 import org.springframework.util.StringUtils;
 import com.ruoyi.common.exception.ServiceException;
+import com.ruoyi.common.utils.SecurityUtils;
 import com.ruoyi.system.mapper.InventoryMapper;
 import com.ruoyi.system.domain.Inventory;
+import com.ruoyi.system.domain.StockOptRecord;
 import com.ruoyi.system.service.IInventoryService;
+import com.ruoyi.system.service.IStockOptRecordService;
 
 /**
  * 库存管理Service业务层处理
@@ -20,6 +25,9 @@ public class InventoryServiceImpl implements IInventoryService
 {
     @Autowired
     private InventoryMapper inventoryMapper;
+
+    @Autowired
+    private IStockOptRecordService stockOptRecordService;
 
     /**
      * 查询库存管理
@@ -132,5 +140,69 @@ public class InventoryServiceImpl implements IInventoryService
     public Inventory selectInventoryByMaterialPartNumberAndCode(String materialPartNumber, String materialCode)
     {
         return inventoryMapper.selectInventoryByMaterialPartNumberAndCode(materialPartNumber, materialCode);
+    }
+
+    /**
+     * 库存调整
+     * 
+     * @param inventoryId 库存ID
+     * @param quantity 调整数量（正数表示增加，负数表示减少）
+     * @param remark 备注
+     * @return 结果
+     */
+    @Override
+    @Transactional
+    public int adjustInventory(Long inventoryId, Long quantity, String remark)
+    {
+        // 参数验证
+        if (inventoryId == null) {
+            throw new ServiceException("库存ID不能为空");
+        }
+        if (quantity == null) {
+            throw new ServiceException("调整数量不能为空");
+        }
+        if (quantity == 0) {
+            throw new ServiceException("调整数量不能为0");
+        }
+
+        // 查询库存信息
+        Inventory inventory = inventoryMapper.selectInventoryById(inventoryId);
+        if (inventory == null) {
+            throw new ServiceException("库存记录不存在");
+        }
+
+        // 记录操作前的库存数量
+        Long qtyBefore = inventory.getNumber() != null ? inventory.getNumber() : 0L;
+        
+        // 计算操作后的库存数量
+        Long qtyAfter = qtyBefore + quantity;
+        
+        // 检查调整后库存是否为负数
+        if (qtyAfter < 0) {
+            throw new ServiceException("调整后库存数量不能为负数，当前库存：" + qtyBefore + "，调整数量：" + quantity);
+        }
+
+        // 更新库存数量
+        inventory.setNumber(qtyAfter);
+        int result = inventoryMapper.updateInventory(inventory);
+
+        // 记录库存操作记录
+        if (result > 0) {
+            StockOptRecord record = new StockOptRecord();
+            record.setStockId(inventoryId);
+            record.setMaterialCode(inventory.getMaterialCode());
+            record.setMaterialPartNumber(inventory.getMaterialPartNumber());
+            record.setOptType(2); // 2表示调整
+            record.setQuantity(quantity);
+            record.setQtyPre(qtyBefore);
+            record.setQtyPost(qtyAfter);
+            record.setOptUser(SecurityUtils.getUsername());
+            record.setRemark(remark);
+            record.setGmtCreate(new Date());
+            record.setGmtModified(new Date());
+            stockOptRecordService.insertStockOptRecord(record);
+        }
+
+        return result;
     }
 }

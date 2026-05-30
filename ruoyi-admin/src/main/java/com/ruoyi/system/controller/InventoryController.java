@@ -2,6 +2,7 @@ package com.ruoyi.system.controller;
 
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
+import javax.validation.Valid;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -17,6 +18,7 @@ import com.ruoyi.common.core.controller.BaseController;
 import com.ruoyi.common.core.domain.AjaxResult;
 import com.ruoyi.common.enums.BusinessType;
 import com.ruoyi.system.domain.Inventory;
+import com.ruoyi.system.domain.dto.InventoryAdjustmentDTO;
 import com.ruoyi.system.service.IInventoryService;
 import com.ruoyi.common.utils.poi.ExcelUtil;
 import com.ruoyi.common.core.page.TableDataInfo;
@@ -100,5 +102,16 @@ public class InventoryController extends BaseController
     public AjaxResult remove(@PathVariable Long[] ids)
     {
         return toAjax(inventoryService.deleteInventoryByIds(ids));
+    }
+
+    /**
+     * 库存调整
+     */
+    @PreAuthorize("@ss.hasPermi('system:inventory:edit')")
+    @Log(title = "库存调整", businessType = BusinessType.UPDATE)
+    @PostMapping("/adjust")
+    public AjaxResult adjust(@Valid @RequestBody InventoryAdjustmentDTO dto)
+    {
+        return toAjax(inventoryService.adjustInventory(dto.getInventoryId(), dto.getQuantity(), dto.getRemark()));
     }
 }
