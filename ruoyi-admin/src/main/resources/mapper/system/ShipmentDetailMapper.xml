@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+"http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ruoyi.system.mapper.ShipmentDetailMapper">
+    
+    <resultMap type="ShipmentDetail" id="ShipmentDetailResult">
+        <result property="id"    column="id"    />
+        <result property="gmtCreate"    column="gmt_create"    />
+        <result property="gmtModified"    column="gmt_modified"    />
+        <result property="stockCode"    column="stock_code"    />
+        <result property="operationType"    column="operation_type"    />
+        <result property="quantity"    column="quantity"    />
+        <result property="remark"    column="remark"    />
+        <result property="extField"    column="ext_field"    />
+    </resultMap>
+
+    <sql id="selectShipmentDetailVo">
+        select id, gmt_create, gmt_modified, stock_code, operation_type, quantity, remark, ext_field from shipment_detail
+    </sql>
+
+    <select id="selectShipmentDetailList" parameterType="ShipmentDetail" resultMap="ShipmentDetailResult">
+        <include refid="selectShipmentDetailVo"/>
+        <where>  
+            <if test="gmtCreate != null "> and gmt_create = #{gmtCreate}</if>
+            <if test="gmtModified != null "> and gmt_modified = #{gmtModified}</if>
+            <if test="stockCode != null  and stockCode != ''"> and stock_code = #{stockCode}</if>
+            <if test="operationType != null "> and operation_type = #{operationType}</if>
+            <if test="quantity != null "> and quantity = #{quantity}</if>
+            <if test="extField != null  and extField != ''"> and ext_field = #{extField}</if>
+        </where>
+    </select>
+    
+    <select id="selectShipmentDetailById" parameterType="Long" resultMap="ShipmentDetailResult">
+        <include refid="selectShipmentDetailVo"/>
+        where id = #{id}
+    </select>
+
+    <insert id="insertShipmentDetail" parameterType="ShipmentDetail" useGeneratedKeys="true" keyProperty="id">
+        insert into shipment_detail
+        <trim prefix="(" suffix=")" suffixOverrides=",">
+            <if test="gmtCreate != null">gmt_create,</if>
+            <if test="gmtModified != null">gmt_modified,</if>
+            <if test="stockCode != null and stockCode != ''">stock_code,</if>
+            <if test="operationType != null">operation_type,</if>
+            <if test="quantity != null">quantity,</if>
+            <if test="remark != null">remark,</if>
+            <if test="extField != null">ext_field,</if>
+         </trim>
+        <trim prefix="values (" suffix=")" suffixOverrides=",">
+            <if test="gmtCreate != null">#{gmtCreate},</if>
+            <if test="gmtModified != null">#{gmtModified},</if>
+            <if test="stockCode != null and stockCode != ''">#{stockCode},</if>
+            <if test="operationType != null">#{operationType},</if>
+            <if test="quantity != null">#{quantity},</if>
+            <if test="remark != null">#{remark},</if>
+            <if test="extField != null">#{extField},</if>
+         </trim>
+    </insert>
+
+    <update id="updateShipmentDetail" parameterType="ShipmentDetail">
+        update shipment_detail
+        <trim prefix="SET" suffixOverrides=",">
+            <if test="gmtCreate != null">gmt_create = #{gmtCreate},</if>
+            <if test="gmtModified != null">gmt_modified = #{gmtModified},</if>
+            <if test="stockCode != null and stockCode != ''">stock_code = #{stockCode},</if>
+            <if test="operationType != null">operation_type = #{operationType},</if>
+            <if test="quantity != null">quantity = #{quantity},</if>
+            <if test="remark != null">remark = #{remark},</if>
+            <if test="extField != null">ext_field = #{extField},</if>
+        </trim>
+        where id = #{id}
+    </update>
+
+    <delete id="deleteShipmentDetailById" parameterType="Long">
+        delete from shipment_detail where id = #{id}
+    </delete>
+
+    <delete id="deleteShipmentDetailByIds" parameterType="String">
+        delete from shipment_detail where id in 
+        <foreach item="id" collection="array" open="(" separator="," close=")">
+            #{id}
+        </foreach>
+    </delete>
+</mapper>

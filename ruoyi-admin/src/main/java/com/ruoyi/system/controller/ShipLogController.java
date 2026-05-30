@@ -2,6 +2,8 @@ package com.ruoyi.system.controller;
 
 import java.util.List;
 import javax.servlet.http.HttpServletResponse;
+
+import com.alibaba.fastjson2.JSON;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -52,6 +54,15 @@ public class ShipLogController extends BaseController
     @GetMapping("/list")
     public TableDataInfo list(ShipLog shipLog)
     {
+        // 处理日期参数格式：去除月份的前导零
+        if (shipLog.getBeginFlowTime() != null && !shipLog.getBeginFlowTime().isEmpty()) {
+            shipLog.setBeginFlowTime(removeMonthLeadingZero(shipLog.getBeginFlowTime()));
+        }
+        if (shipLog.getEndFlowTime() != null && !shipLog.getEndFlowTime().isEmpty()) {
+            shipLog.setEndFlowTime(removeMonthLeadingZero(shipLog.getEndFlowTime()));
+        }
+        
+        System.out.println(JSON.toJSONString(shipLog));
         startPage();
         List<ShipLog> list = shipLogService.selectShipLogList(shipLog);
         return getDataTable(list);
@@ -65,6 +76,14 @@ public class ShipLogController extends BaseController
     @PostMapping("/export")
     public void export(HttpServletResponse response, ShipLog shipLog)
     {
+        // 处理日期参数格式：去除月份的前导零
+        if (shipLog.getBeginFlowTime() != null && !shipLog.getBeginFlowTime().isEmpty()) {
+            shipLog.setBeginFlowTime(removeMonthLeadingZero(shipLog.getBeginFlowTime()));
+        }
+        if (shipLog.getEndFlowTime() != null && !shipLog.getEndFlowTime().isEmpty()) {
+            shipLog.setEndFlowTime(removeMonthLeadingZero(shipLog.getEndFlowTime()));
+        }
+        
         List<ShipLog> list = shipLogService.selectShipLogList(shipLog);
         ExcelUtil<ShipLog> util = new ExcelUtil<ShipLog>(ShipLog.class);
         util.exportExcel(response, list, "出货记录数据");
@@ -111,5 +130,31 @@ public class ShipLogController extends BaseController
     public AjaxResult remove(@PathVariable Long[] ids)
     {
         return toAjax(shipLogService.deleteShipLogByIds(ids));
+    }
+
+    /**
+     * 去除月份参数中的前导零
+     * 例如：2026年02月 -> 2026年2月
+     * @param flowTime 原始日期字符串
+     * @return 处理后的日期字符串
+     */
+    private String removeMonthLeadingZero(String flowTime) {
+        if (flowTime == null || flowTime.isEmpty()) {
+            return flowTime;
+        }
+        // 格式：yyyy年MM月 或 yyyy年M月
+        // 提取年份和月份部分
+        int yearEnd = flowTime.indexOf("年");
+        int monthEnd = flowTime.indexOf("月");
+        
+        if (yearEnd > 0 && monthEnd > yearEnd) {
+            String year = flowTime.substring(0, yearEnd);
+            String month = flowTime.substring(yearEnd + 1, monthEnd);
+            // 将月份转为整数再转回字符串，去除前导零
+            int monthInt = Integer.parseInt(month);
+            return year + "年" + monthInt + "月";
+        }
+        
+        return flowTime;
     }
 }

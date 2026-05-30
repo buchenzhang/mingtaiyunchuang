@@ -57,6 +57,12 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="flowCode != null "> and flow_code = #{flowCode}</if>
             <if test="flowTime != null "> and flow_time = #{flowTime}</if>
             <if test="shipmentId != null  and shipmentId != ''"> and shipmentId = #{shipmentId}</if>
+            <if test="beginFlowTime != null and beginFlowTime != ''">
+                and flow_time &gt;= concat(#{beginFlowTime}, '1日')
+            </if>
+            <if test="endFlowTime != null and endFlowTime != ''">
+                and flow_time &lt;= concat(#{endFlowTime}, '31日')
+            </if>
         </where>
     </select>
 

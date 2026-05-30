@@ -108,6 +108,28 @@ public class ShipLog extends BaseEntity
         @Excel(name = "单据时间")
     private String flowTime;
 
+    /** 开始月份（格式：yyyy年MM月） */
+    private String beginFlowTime;
+
+    /** 结束月份（格式：yyyy年MM月） */
+    private String endFlowTime;
+
+    public String getBeginFlowTime() {
+        return beginFlowTime;
+    }
+
+    public void setBeginFlowTime(String beginFlowTime) {
+        this.beginFlowTime = beginFlowTime;
+    }
+
+    public String getEndFlowTime() {
+        return endFlowTime;
+    }
+
+    public void setEndFlowTime(String endFlowTime) {
+        this.endFlowTime = endFlowTime;
+    }
+
     public String getRemarkd() {
         return remarkd;
     }
