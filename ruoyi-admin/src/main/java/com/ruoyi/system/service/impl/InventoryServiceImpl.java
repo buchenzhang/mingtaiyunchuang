@@ -2,6 +2,7 @@ package com.ruoyi.system.service.impl;
 
 import java.util.Date;
 import java.util.List;
+import java.util.ArrayList;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
@@ -16,12 +17,12 @@ import com.ruoyi.system.service.IStockOptRecordService;
 
 /**
  * 库存管理Service业务层处理
- * 
+ *
  * @author ruoyi
  * @date 2025-04-04
  */
 @Service
-public class InventoryServiceImpl implements IInventoryService 
+public class InventoryServiceImpl implements IInventoryService
 {
     @Autowired
     private InventoryMapper inventoryMapper;
@@ -31,7 +32,7 @@ public class InventoryServiceImpl implements IInventoryService
 
     /**
      * 查询库存管理
-     * 
+     *
      * @param id 库存管理主键
      * @return 库存管理
      */
@@ -43,7 +44,7 @@ public class InventoryServiceImpl implements IInventoryService
 
     /**
      * 查询库存管理列表
-     * 
+     *
      * @param inventory 库存管理
      * @return 库存管理
      */
@@ -55,7 +56,7 @@ public class InventoryServiceImpl implements IInventoryService
 
     /**
      * 新增库存管理
-     * 
+     *
      * @param inventory 库存管理
      * @return 结果
      */
@@ -66,22 +67,22 @@ public class InventoryServiceImpl implements IInventoryService
         if (!StringUtils.hasText(inventory.getMaterialCode())) {
             throw new ServiceException("物料编码不能为空");
         }
-        
+
         // 验证物料料号+物料编码的唯一性
         Inventory existInventory = inventoryMapper.selectInventoryByMaterialPartNumberAndCode(
-            inventory.getMaterialPartNumber(), 
+            inventory.getMaterialPartNumber(),
             inventory.getMaterialCode()
         );
         if (existInventory != null) {
             throw new ServiceException("物料料号【" + inventory.getMaterialPartNumber() + "】与物料编码【" + inventory.getMaterialCode() + "】的组合已存在");
         }
-        
+
         return inventoryMapper.insertInventory(inventory);
     }
 
     /**
      * 修改库存管理
-     * 
+     *
      * @param inventory 库存管理
      * @return 结果
      */
@@ -92,22 +93,22 @@ public class InventoryServiceImpl implements IInventoryService
         if (!StringUtils.hasText(inventory.getMaterialCode())) {
             throw new ServiceException("物料编码不能为空");
         }
-        
+
         // 验证物料料号+物料编码的唯一性（排除当前记录）
         Inventory existInventory = inventoryMapper.selectInventoryByMaterialPartNumberAndCode(
-            inventory.getMaterialPartNumber(), 
+            inventory.getMaterialPartNumber(),
             inventory.getMaterialCode()
         );
         if (existInventory != null && !existInventory.getId().equals(inventory.getId())) {
             throw new ServiceException("物料料号【" + inventory.getMaterialPartNumber() + "】与物料编码【" + inventory.getMaterialCode() + "】的组合已存在");
         }
-        
+
         return inventoryMapper.updateInventory(inventory);
     }
 
     /**
      * 批量删除库存管理
-     * 
+     *
      * @param ids 需要删除的库存管理主键
      * @return 结果
      */
@@ -119,7 +120,7 @@ public class InventoryServiceImpl implements IInventoryService
 
     /**
      * 删除库存管理信息
-     * 
+     *
      * @param id 库存管理主键
      * @return 结果
      */
@@ -131,7 +132,7 @@ public class InventoryServiceImpl implements IInventoryService
 
     /**
      * 根据物料料号和物料编码查询库存
-     * 
+     *
      * @param materialPartNumber 物料料号
      * @param materialCode 物料编码
      * @return 库存管理
@@ -144,7 +145,7 @@ public class InventoryServiceImpl implements IInventoryService
 
     /**
      * 库存调整
-     * 
+     *
      * @param inventoryId 库存ID
      * @param quantity 调整数量（正数表示增加，负数表示减少）
      * @param remark 备注
@@ -173,10 +174,10 @@ public class InventoryServiceImpl implements IInventoryService
 
         // 记录操作前的库存数量
         Long qtyBefore = inventory.getNumber() != null ? inventory.getNumber() : 0L;
-        
+
         // 计算操作后的库存数量
         Long qtyAfter = qtyBefore + quantity;
-        
+
         // 检查调整后库存是否为负数
         if (qtyAfter < 0) {
             throw new ServiceException("调整后库存数量不能为负数，当前库存：" + qtyBefore + "，调整数量：" + quantity);
@@ -204,5 +205,51 @@ public class InventoryServiceImpl implements IInventoryService
         }
 
         return result;
+    }
+
+    /**
+     * 批量导入库存调整
+     *
+     * @param dataList 批量操作数据列表
+     * @return 处理结果列表
+     */
+    @Override
+    @Transactional
+    public List<com.ruoyi.system.domain.dto.InventoryBatchOperationDTO> batchImportInventoryAdjustment(List<com.ruoyi.system.domain.dto.InventoryBatchOperationDTO> dataList)
+    {
+        List<com.ruoyi.system.domain.dto.InventoryBatchOperationDTO> resultList = new ArrayList<>();
+
+        for (com.ruoyi.system.domain.dto.InventoryBatchOperationDTO dto : dataList)
+        {
+            try
+            {
+                // 参数验证
+                if (dto.getId() == null)
+                {
+                    dto.setImportResult("失败：库存ID不能为空");
+                    continue;
+                }
+                if (dto.getQuantity() == null)
+                {
+                    dto.setImportResult("失败：调整数量不能为空");
+                    continue;
+                }
+                if (dto.getQuantity() == 0)
+                {
+                    dto.setImportResult("失败：调整数量不能为0");
+                    continue;
+                }
+
+                // 调用单个库存调整方法
+                adjustInventory(dto.getId(), dto.getQuantity(), dto.getRemark());
+                dto.setImportResult("成功");
+            } catch (Exception e) {
+                dto.setImportResult("失败：" + e.getMessage());
+            } finally {
+                resultList.add(dto);
+            }
+        }
+
+        return resultList;
     }
 }

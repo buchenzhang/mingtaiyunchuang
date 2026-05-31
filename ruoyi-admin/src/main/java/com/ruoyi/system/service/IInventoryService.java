@@ -77,4 +77,12 @@ public interface IInventoryService
      * @return 结果
      */
     public int adjustInventory(Long inventoryId, Long quantity, String remark);
+
+    /**
+     * 批量导入库存调整
+     * 
+     * @param dataList 批量操作数据列表
+     * @return 处理结果列表
+     */
+    public java.util.List<com.ruoyi.system.domain.dto.InventoryBatchOperationDTO> batchImportInventoryAdjustment(java.util.List<com.ruoyi.system.domain.dto.InventoryBatchOperationDTO> dataList);
 }
