@@ -68,4 +68,18 @@ public interface InventoryMapper
      * @return 库存管理
      */
     public Inventory selectInventoryByMaterialPartNumberAndCode(@Param("materialPartNumber") String materialPartNumber, @Param("materialCode") String materialCode);
+
+    /**
+     * 根据唯一键查询库存（仓类型+物料编码+物料料号+每盘数）
+     * 
+     * @param warehouseType 仓类型
+     * @param materialCode 物料编码
+     * @param materialPartNumber 物料料号
+     * @param meiPanShu 每盘数
+     * @return 库存管理
+     */
+    public Inventory selectInventoryByUniqueKey(@Param("warehouseType") String warehouseType, 
+                                                  @Param("materialCode") String materialCode,
+                                                  @Param("materialPartNumber") String materialPartNumber,
+                                                  @Param("meiPanShu") Long meiPanShu);
 }

@@ -42,6 +42,14 @@ public class StockOptRecord extends BaseEntity
     @Excel(name = "物料料号")
     private String materialPartNumber;
 
+    /** 仓类型（1-电子仓，2-机构仓，3-外协仓） */
+    @Excel(name = "仓类型", readConverterExp = "1=电子仓,2=机构仓,3=外协仓")
+    private String warehouseType;
+
+    /** 每盘数 */
+    @Excel(name = "每盘数")
+    private Long meiPanShu;
+
     /** 操作类型0入库1出库2调整 */
     @Excel(name = "操作类型0入库1出库2调整")
     private Integer optType;
@@ -126,6 +134,26 @@ public class StockOptRecord extends BaseEntity
         return materialPartNumber;
     }
 
+    public void setWarehouseType(String warehouseType) 
+    {
+        this.warehouseType = warehouseType;
+    }
+
+    public String getWarehouseType() 
+    {
+        return warehouseType;
+    }
+
+    public void setMeiPanShu(Long meiPanShu) 
+    {
+        this.meiPanShu = meiPanShu;
+    }
+
+    public Long getMeiPanShu() 
+    {
+        return meiPanShu;
+    }
+
     public void setOptType(Integer optType) 
     {
         this.optType = optType;
@@ -195,6 +223,8 @@ public class StockOptRecord extends BaseEntity
             .append("stockId", getStockId())
             .append("materialCode", getMaterialCode())
             .append("materialPartNumber", getMaterialPartNumber())
+            .append("warehouseType", getWarehouseType())
+            .append("meiPanShu", getMeiPanShu())
             .append("optType", getOptType())
             .append("quantity", getQuantity())
             .append("qtyPre", getQtyPre())

@@ -22,6 +22,10 @@ public class Inventory extends BaseEntity
     @Excel(name = "名称")
     private String name;
 
+    /** 仓类型（1-电子仓，2-机构仓，3-外协仓） */
+    @Excel(name = "仓类型", readConverterExp = "1=电子仓,2=机构仓,3=外协仓")
+    private String warehouseType;
+
     /** 物料编码 */
     @Excel(name = "物料编码")
     private String materialCode;
@@ -38,9 +42,13 @@ public class Inventory extends BaseEntity
     @Excel(name = "封装")
     private String packages;
 
-    /** 数量 */
-    @Excel(name = "数量")
-    private Long number;
+    /** 盘数 */
+    @Excel(name = "盘数")
+    private Long panShu;
+
+    /** 每盘数 */
+    @Excel(name = "每盘数")
+    private Long meiPanShu;
 
     /** 备注 */
     @Excel(name = "备注")
@@ -106,14 +114,34 @@ public class Inventory extends BaseEntity
         return packages;
     }
 
-    public void setNumber(Long number) 
+    public void setWarehouseType(String warehouseType) 
     {
-        this.number = number;
+        this.warehouseType = warehouseType;
     }
 
-    public Long getNumber() 
+    public String getWarehouseType() 
     {
-        return number;
+        return warehouseType;
+    }
+
+    public void setPanShu(Long panShu) 
+    {
+        this.panShu = panShu;
+    }
+
+    public Long getPanShu() 
+    {
+        return panShu;
+    }
+
+    public void setMeiPanShu(Long meiPanShu) 
+    {
+        this.meiPanShu = meiPanShu;
+    }
+
+    public Long getMeiPanShu() 
+    {
+        return meiPanShu;
     }
 
     public void setRemarks(String remarks) 
@@ -131,11 +159,13 @@ public class Inventory extends BaseEntity
         return new ToStringBuilder(this,ToStringStyle.MULTI_LINE_STYLE)
             .append("id", getId())
             .append("name", getName())
+            .append("warehouseType", getWarehouseType())
             .append("materialCode", getMaterialCode())
             .append("materialPartNumber", getMaterialPartNumber())
             .append("specification", getSpecification())
             .append("packages", getPackages())
-            .append("number", getNumber())
+            .append("panShu", getPanShu())
+            .append("meiPanShu", getMeiPanShu())
             .append("remarks", getRemarks())
             .toString();
     }

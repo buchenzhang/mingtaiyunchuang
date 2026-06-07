@@ -7,27 +7,31 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
     <resultMap type="Inventory" id="InventoryResult">
         <result property="id"    column="id"    />
         <result property="name"    column="name"    />
+        <result property="warehouseType"    column="warehouse_type"    />
         <result property="materialCode"    column="material_code"    />
         <result property="materialPartNumber"    column="material_part_number"    />
         <result property="specification"    column="specification"    />
         <result property="packages"    column="packages"    />
-        <result property="number"    column="number"    />
+        <result property="panShu"    column="pan_shu"    />
+        <result property="meiPanShu"    column="mei_pan_shu"    />
         <result property="remarks"    column="remarks"    />
     </resultMap>
 
     <sql id="selectInventoryVo">
-        select id, name, material_code, material_part_number, specification, packages, number, remarks from inventory
+        select id, name, warehouse_type, material_code, material_part_number, specification, packages, pan_shu, mei_pan_shu, remarks from inventory
     </sql>
 
     <select id="selectInventoryList" parameterType="Inventory" resultMap="InventoryResult">
         <include refid="selectInventoryVo"/>
         <where>  
             <if test="name != null  and name != ''"> and name like concat('%', #{name}, '%')</if>
+            <if test="warehouseType != null  and warehouseType != ''"> and warehouse_type = #{warehouseType}</if>
             <if test="materialCode != null  and materialCode != ''"> and material_code = #{materialCode}</if>
             <if test="materialPartNumber != null  and materialPartNumber != ''"> and material_part_number = #{materialPartNumber}</if>
             <if test="specification != null  and specification != ''"> and specification = #{specification}</if>
             <if test="packages != null  and packages != ''"> and packages = #{packages}</if>
-            <if test="number != null"> and number = #{number}</if>
+            <if test="panShu != null"> and pan_shu = #{panShu}</if>
+            <if test="meiPanShu != null"> and mei_pan_shu = #{meiPanShu}</if>
             <if test="remarks != null  and remarks != ''"> and remarks = #{remarks}</if>
         </where>
     </select>
@@ -41,20 +45,24 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         insert into inventory
         <trim prefix="(" suffix=")" suffixOverrides=",">
             <if test="name != null">name,</if>
+            <if test="warehouseType != null">warehouse_type,</if>
             <if test="materialCode != null">material_code,</if>
             <if test="materialPartNumber != null">material_part_number,</if>
             <if test="specification != null">specification,</if>
             <if test="packages != null">packages,</if>
-            <if test="number != null">number,</if>
+            <if test="panShu != null">pan_shu,</if>
+            <if test="meiPanShu != null">mei_pan_shu,</if>
             <if test="remarks != null">remarks,</if>
          </trim>
         <trim prefix="values (" suffix=")" suffixOverrides=",">
             <if test="name != null">#{name},</if>
+            <if test="warehouseType != null">#{warehouseType},</if>
             <if test="materialCode != null">#{materialCode},</if>
             <if test="materialPartNumber != null">#{materialPartNumber},</if>
             <if test="specification != null">#{specification},</if>
             <if test="packages != null">#{packages},</if>
-            <if test="number != null">#{number},</if>
+            <if test="panShu != null">#{panShu},</if>
+            <if test="meiPanShu != null">#{meiPanShu},</if>
             <if test="remarks != null">#{remarks},</if>
          </trim>
     </insert>
@@ -63,11 +71,13 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         update inventory
         <trim prefix="SET" suffixOverrides=",">
             <if test="name != null">name = #{name},</if>
+            <if test="warehouseType != null">warehouse_type = #{warehouseType},</if>
             <if test="materialCode != null">material_code = #{materialCode},</if>
             <if test="materialPartNumber != null">material_part_number = #{materialPartNumber},</if>
             <if test="specification != null">specification = #{specification},</if>
             <if test="packages != null">packages = #{packages},</if>
-            <if test="number != null">number = #{number},</if>
+            <if test="panShu != null">pan_shu = #{panShu},</if>
+            <if test="meiPanShu != null">mei_pan_shu = #{meiPanShu},</if>
             <if test="remarks != null">remarks = #{remarks},</if>
         </trim>
         where id = #{id}
@@ -93,5 +103,18 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
         <if test="materialPartNumber == null or materialPartNumber == ''">
             and (material_part_number is null or material_part_number = '')
         </if>
+    </select>
+
+    <select id="selectInventoryByUniqueKey" resultMap="InventoryResult">
+        <include refid="selectInventoryVo"/>
+        where warehouse_type = #{warehouseType}
+        and material_code = #{materialCode}
+        <if test="materialPartNumber != null and materialPartNumber != ''">
+            and material_part_number = #{materialPartNumber}
+        </if>
+        <if test="materialPartNumber == null or materialPartNumber == ''">
+            and (material_part_number is null or material_part_number = '')
+        </if>
+        and mei_pan_shu = #{meiPanShu}
     </select>
 </mapper>
