@@ -183,9 +183,15 @@ public class InventoryServiceImpl implements IInventoryService
             throw new ServiceException("调整后库存数量不能为负数，当前库存：" + qtyBefore + "，调整数量：" + quantity);
         }
 
-        // 更新库存数量
-        inventory.setNumber(qtyAfter);
-        int result = inventoryMapper.updateInventory(inventory);
+        int result;
+        // 如果调整后库存为0，则物理删除记录
+        if (qtyAfter == 0) {
+            result = inventoryMapper.deleteInventoryById(inventoryId);
+        } else {
+            // 更新库存数量
+            inventory.setNumber(qtyAfter);
+            result = inventoryMapper.updateInventory(inventory);
+        }
 
         // 记录库存操作记录
         if (result > 0) {

@@ -39,6 +39,7 @@ PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
             <if test="optUser != null  and optUser != ''"> and opt_user = #{optUser}</if>
             <if test="extField != null  and extField != ''"> and ext_field = #{extField}</if>
         </where>
+        order by gmt_create desc
     </select>
     
     <select id="selectStockOptRecordById" parameterType="Long" resultMap="StockOptRecordResult">
