@@ -459,4 +459,93 @@ public class InventoryServiceImpl implements IInventoryService
         record.setGmtModified(new Date());
         stockOptRecordService.insertStockOptRecord(record);
     }
+
+    /**
+     * 批量导入库存
+     *
+     * @param dataList 库存数据列表
+     * @return 处理结果列表
+     */
+    @Override
+    @Transactional
+    public List<com.ruoyi.system.domain.dto.InventoryImportDTO> batchImportInventory(List<com.ruoyi.system.domain.dto.InventoryImportDTO> dataList)
+    {
+        List<com.ruoyi.system.domain.dto.InventoryImportDTO> resultList = new ArrayList<>();
+
+        for (com.ruoyi.system.domain.dto.InventoryImportDTO dto : dataList)
+        {
+            try
+            {
+                // 参数验证
+                if (!StringUtils.hasText(dto.getMaterialCode()))
+                {
+                    dto.setImportResult("失败：物料编码不能为空");
+                    continue;
+                }
+                
+                if (!StringUtils.hasText(dto.getWarehouseType()))
+                {
+                    dto.setImportResult("失败：仓类型不能为空");
+                    continue;
+                }
+                
+                // 验证仓类型是否有效
+                if (!WarehouseTypeEnum.isValid(dto.getWarehouseType()))
+                {
+                    dto.setImportResult("失败：仓类型无效，只能是：1-电子仓，2-机构仓，3-外协仓");
+                    continue;
+                }
+                
+                if (dto.getMeiPanShu() == null)
+                {
+                    dto.setImportResult("失败：每盘数不能为空");
+                    continue;
+                }
+                
+                // 验证唯一键：仓类型+物料编码+物料料号+每盘数
+                Inventory existInventory = inventoryMapper.selectInventoryByUniqueKey(
+                    dto.getWarehouseType(),
+                    dto.getMaterialCode(),
+                    dto.getMaterialPartNumber(),
+                    dto.getMeiPanShu()
+                );
+                if (existInventory != null) {
+                    dto.setImportResult("失败：该仓类型、物料编码、物料料号、每盘数的组合已存在");
+                    continue;
+                }
+                
+                // 创建新的库存记录
+                Inventory newInventory = new Inventory();
+                newInventory.setName(dto.getName());
+                newInventory.setWarehouseType(dto.getWarehouseType());
+                newInventory.setMaterialCode(dto.getMaterialCode());
+                newInventory.setMaterialPartNumber(dto.getMaterialPartNumber());
+                newInventory.setSpecification(dto.getSpecification());
+                newInventory.setPackages(dto.getPackages());
+                newInventory.setMeiPanShu(dto.getMeiPanShu());
+                newInventory.setPanShu(dto.getPanShu() != null ? dto.getPanShu() : 0L);
+                newInventory.setRemarks(dto.getRemarks());
+                
+                int result = inventoryMapper.insertInventory(newInventory);
+                
+                if (result > 0) {
+                    // 记录操作日志
+                    recordStockOpt(newInventory.getId(), newInventory.getMaterialCode(), 
+                        newInventory.getMaterialPartNumber(), newInventory.getWarehouseType(),
+                        newInventory.getMeiPanShu(), newInventory.getPanShu(), 
+                        0L, newInventory.getPanShu(), 
+                        "批量导入", dto.getRemarks());
+                    dto.setImportResult("成功");
+                } else {
+                    dto.setImportResult("失败：插入数据库失败");
+                }
+            } catch (Exception e) {
+                dto.setImportResult("失败：" + e.getMessage());
+            } finally {
+                resultList.add(dto);
+            }
+        }
+
+        return resultList;
+    }
 }

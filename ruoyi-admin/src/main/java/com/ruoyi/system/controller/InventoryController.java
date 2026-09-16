@@ -23,6 +23,7 @@ import com.ruoyi.common.enums.BusinessType;
 import com.ruoyi.system.domain.Inventory;
 import com.ruoyi.system.domain.dto.InventoryAdjustmentDTO;
 import com.ruoyi.system.domain.dto.InventoryBatchOperationDTO;
+import com.ruoyi.system.domain.dto.InventoryImportDTO;
 import com.ruoyi.system.service.IInventoryService;
 import com.ruoyi.common.utils.poi.ExcelUtil;
 import com.ruoyi.common.core.page.TableDataInfo;
@@ -151,5 +152,39 @@ public class InventoryController extends BaseController
         ExcelUtil<InventoryBatchOperationDTO> util2 = new ExcelUtil<InventoryBatchOperationDTO>(InventoryBatchOperationDTO.class);
         util2.exportExcel(response, resultList, "批量导入结果");
 
+    }
+
+    /**
+     * 获取库存导入模板
+     */
+    @PreAuthorize("@ss.hasPermi('system:inventory:add')")
+    @Log(title = "库存导入模板", businessType = BusinessType.EXPORT)
+    @GetMapping("/importTemplate")
+    public void importTemplate(HttpServletResponse response)
+    {
+        ExcelUtil<InventoryImportDTO> util = new ExcelUtil<>(InventoryImportDTO.class);
+        util.importTemplateExcel(response, "库存导入模板");
+    }
+
+    /**
+     * 批量导入库存
+     */
+    @PreAuthorize("@ss.hasPermi('system:inventory:add')")
+    @Log(title = "库存批量导入", businessType = BusinessType.IMPORT)
+    @PostMapping("/import")
+    public void importInventory(HttpServletResponse response, MultipartFile file) throws Exception
+    {
+        ExcelUtil<InventoryImportDTO> util = new ExcelUtil<>(InventoryImportDTO.class);
+        List<InventoryImportDTO> dataList = util.importExcel(file.getInputStream());
+        logger.info("库存导入数据: {}", JSON.toJSONString(dataList));
+
+        // 调用批量导入服务
+        List<InventoryImportDTO> resultList = inventoryService.batchImportInventory(dataList);
+
+        logger.info("库存导入结果: {}", JSON.toJSONString(resultList));
+
+        // 生成带结果的Excel文件，直接写入response
+        ExcelUtil<InventoryImportDTO> util2 = new ExcelUtil<InventoryImportDTO>(InventoryImportDTO.class);
+        util2.exportExcel(response, resultList, "库存导入结果");
     }
 }

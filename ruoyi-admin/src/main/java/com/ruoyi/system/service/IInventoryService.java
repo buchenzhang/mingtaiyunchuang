@@ -96,4 +96,12 @@ public interface IInventoryService
      * @return 处理结果列表
      */
     public java.util.List<com.ruoyi.system.domain.dto.InventoryBatchOperationDTO> batchImportInventoryAdjustment(java.util.List<com.ruoyi.system.domain.dto.InventoryBatchOperationDTO> dataList);
+
+    /**
+     * 批量导入库存
+     * 
+     * @param dataList 库存数据列表
+     * @return 处理结果列表
+     */
+    public java.util.List<com.ruoyi.system.domain.dto.InventoryImportDTO> batchImportInventory(java.util.List<com.ruoyi.system.domain.dto.InventoryImportDTO> dataList);
 }
